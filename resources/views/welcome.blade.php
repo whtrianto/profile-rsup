@@ -2200,11 +2200,6 @@
             .qs-grid {
                 grid-template-columns: 1fr;
             }
-
-            #instagram-slider {
-                grid-template-columns: 1fr !important;
-                gap: 16px !important;
-            }
         }
 
         @media (max-width: 480px) {
@@ -3676,15 +3671,12 @@
                     harian, serta dokumentasi kegiatan RSUP langsung dari gadget Anda.</p>
             </div>
             <div class="slider-wrapper">
-                <div class="news-grid" id="instagram-slider"
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="news-grid" id="instagram-slider">
                     @foreach($instagramFeed as $post)
-                        <div class="news-card"
-                            style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
-                            <div class="news-img-wrapper" style="position: relative; padding-top: 100%; overflow: hidden;">
+                        <div class="news-card">
+                            <div class="news-img-wrapper" style="position: relative;">
                                 <img src="{{ $post['media_type'] === 'VIDEO' ? ($post['thumbnail_url'] ?? $post['media_url']) : $post['media_url'] }}"
-                                    alt="{{ Str::limit($post['caption'] ?? 'Instagram Post', 50) }}" class="news-img"
-                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;">
+                                    alt="{{ Str::limit($post['caption'] ?? 'Instagram Post', 50) }}" class="news-img">
 
                                 @if($post['media_type'] === 'VIDEO')
                                     <div
@@ -3741,6 +3733,21 @@
                         </div>
                     @endforeach
                 </div>
+                <!-- Navigation Buttons -->
+                <button class="slider-nav-btn prev-btn"
+                    onclick="document.getElementById('instagram-slider').scrollBy({left: -380, behavior: 'smooth'})"
+                    aria-label="Previous">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="slider-nav-btn next-btn"
+                    onclick="document.getElementById('instagram-slider').scrollBy({left: 380, behavior: 'smooth'})"
+                    aria-label="Next">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
             </div>
         </section>
     @endif
@@ -4689,6 +4696,21 @@
                         </div>
                     @endforeach
                 </div>
+                <!-- Navigation Buttons -->
+                <button class="slider-nav-btn prev-btn"
+                    onclick="document.getElementById('instagram-slider').scrollBy({left: -380, behavior: 'smooth'})"
+                    aria-label="Previous">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="slider-nav-btn next-btn"
+                    onclick="document.getElementById('instagram-slider').scrollBy({left: 380, behavior: 'smooth'})"
+                    aria-label="Next">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
             </div>
 
             <style>
