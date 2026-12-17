@@ -294,6 +294,17 @@
         .mobile-toggle {
             display: none;
             cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .mobile-nav-header {
+            display: none;
+        }
+
+        .mobile-nav-overlay {
+            display: none;
         }
 
         /* --- Hero Section --- */
@@ -1730,11 +1741,22 @@
             }
 
             nav {
-                padding: 1rem 5%;
+                padding: 0.75rem 4%;
+                gap: 10px;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                background: rgba(255, 255, 255, 0.98);
+            }
+
+            .logo-container {
+                gap: 8px;
+                min-width: 0;
+                flex: 1;
             }
 
             .logo-title {
-                font-size: 0.95rem;
+                font-size: 0.92rem;
+                line-height: 1.15;
             }
 
             .logo-subtitle {
@@ -1742,27 +1764,48 @@
             }
 
             .logo-container img {
-                height: 35px !important;
+                height: 32px !important;
+                margin-right: 4px !important;
             }
 
             .logo-container img:nth-of-type(2) {
-                height: 48px !important;
+                height: 42px !important;
+            }
+
+            /* Mobile Sidebar Drawer */
+            .mobile-nav-overlay {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(15, 23, 42, 0.45);
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.3s ease, visibility 0.3s ease;
+                z-index: 999;
+            }
+
+            .mobile-nav-overlay.active {
+                opacity: 1;
+                visibility: visible;
             }
 
             .nav-links {
                 position: fixed;
-                top: 70px;
+                top: 0;
                 left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: white;
+                width: min(300px, 84vw);
+                height: 100vh;
+                height: 100dvh;
+                background: #ffffff;
                 flex-direction: column;
-                padding: 40px 5%;
-                gap: 30px;
+                padding: 0 0 28px 0;
+                gap: 4px;
                 align-items: stretch;
-                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
-                transition: var(--transition);
-                z-index: 999;
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+                box-shadow: 8px 0 30px rgba(0, 0, 0, 0.16);
+                transition: left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 1100;
                 backdrop-filter: none;
             }
 
@@ -1770,8 +1813,81 @@
                 left: 0;
             }
 
+            .mobile-nav-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 16px 18px;
+                border-bottom: 1px solid #f1f5f9;
+                margin-bottom: 8px;
+                background: var(--primary-light);
+                position: sticky;
+                top: 0;
+                z-index: 2;
+            }
+
+            .mobile-nav-brand {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .mobile-nav-brand-title {
+                font-size: 0.92rem;
+                font-weight: 800;
+                color: var(--primary);
+                line-height: 1.2;
+            }
+
+            .mobile-nav-brand-sub {
+                font-size: 0.68rem;
+                font-weight: 700;
+                color: var(--secondary-hover);
+                letter-spacing: 0.6px;
+            }
+
+            .mobile-nav-close {
+                width: 36px;
+                height: 36px;
+                border-radius: 10px;
+                border: none;
+                background: white;
+                color: var(--primary);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+                flex-shrink: 0;
+            }
+
+            .nav-links a {
+                padding: 12px 18px;
+                margin: 0 12px;
+                border-radius: 12px;
+                font-size: 0.95rem;
+                font-weight: 600;
+                color: var(--text-dark);
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a:hover,
+            .nav-links a:active {
+                background: var(--primary-light);
+                color: var(--primary);
+            }
+
             .mobile-toggle {
-                display: block;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                background: var(--primary-light);
+                flex-shrink: 0;
             }
 
             .btn-cta-nav,
@@ -1779,30 +1895,313 @@
                 text-align: center;
             }
 
+            .nav-links .btn-cta-nav {
+                margin: 14px 16px 0 16px;
+                padding: 13px 20px !important;
+                border-radius: 14px;
+                font-size: 0.95rem;
+                box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+            }
+
+            /* Hero Mobile */
+            .hero {
+                min-height: auto;
+                padding: 2.75rem 4% 4.25rem 4%;
+            }
+
+            .hero-wrapper-inner {
+                gap: 20px;
+            }
+
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 6px 12px;
+                margin-bottom: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.85rem;
+                line-height: 1.25;
+                margin-bottom: 0.85rem;
+            }
+
+            .hero p {
+                font-size: 0.92rem;
+                line-height: 1.55;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-actions {
+                gap: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-primary-hero,
+            .btn-outline-hero {
+                padding: 12px 22px;
+                font-size: 0.9rem;
+            }
+
+            .hero-floating-card-wrapper {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-top: 0.75rem;
+            }
+
+            .hero-floating-card {
+                padding: 12px;
+                gap: 10px;
+                border-radius: 14px;
+                max-width: 100% !important;
+                flex: none;
+            }
+
+            .hero-floating-card .floating-card-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .hero-floating-card .floating-card-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .hero-floating-card .floating-card-text h4 {
+                font-size: 0.82rem;
+                line-height: 1.25;
+            }
+
+            .hero-floating-card .floating-card-text p {
+                font-size: 0.72rem;
+                line-height: 1.3;
+            }
+
+            .carousel-arrow {
+                display: none;
+            }
+
+            .carousel-indicators {
+                bottom: 16px;
+            }
+
+            /* Quick Services & Sections Mobile */
+            .quick-services {
+                margin-top: -2rem;
+                padding: 0 4%;
+            }
+
+            .qs-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .qs-card {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .qs-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+                margin-bottom: 0.85rem;
+            }
+
+            .qs-card h3 {
+                font-size: 1rem;
+                margin-bottom: 0.35rem;
+            }
+
+            .qs-card p {
+                font-size: 0.82rem;
+                margin-bottom: 0.85rem;
+            }
+
+            .section-container {
+                padding: 3.25rem 4% 2.5rem 4%;
+            }
+
+            #promo.section-container {
+                border-radius: 24px !important;
+            }
+
+            .section-header {
+                margin: 0 auto 2rem auto;
+            }
+
+            .section-tag {
+                font-size: 0.75rem;
+                margin-bottom: 0.45rem;
+            }
+
+            .section-title {
+                font-size: 1.65rem;
+                line-height: 1.25;
+                margin-bottom: 0.65rem;
+            }
+
+            .section-desc {
+                font-size: 0.9rem;
+                line-height: 1.55;
+            }
+
+            /* Cards, Images & Filters Mobile */
+            .promo-grid,
+            .doctors-grid,
+            .news-grid {
+                gap: 14px;
+                padding: 6px 4px 18px 4px;
+            }
+
+            .promo-card,
+            .news-card {
+                flex: 0 0 272px;
+                min-height: auto;
+                border-radius: 16px;
+            }
+
+            .promo-img-wrapper {
+                height: 180px;
+            }
+
+            .news-img-wrapper {
+                height: 185px;
+            }
+
+            .promo-body,
+            .news-body {
+                padding: 16px;
+            }
+
+            .promo-card h3,
+            .news-card h3 {
+                font-size: 1.05rem;
+                height: auto;
+                margin-bottom: 0.5rem;
+            }
+
+            .promo-desc,
+            .news-text {
+                font-size: 0.84rem;
+                line-height: 1.5;
+                margin-bottom: 1rem;
+            }
+
+            .doctor-filter-container {
+                padding: 16px;
+                gap: 12px;
+                margin-bottom: 1.75rem;
+                border-radius: 16px;
+            }
+
+            .filter-group {
+                min-width: 100%;
+            }
+
+            .doctor-card {
+                flex: 0 0 260px;
+                padding: 20px 16px;
+                border-radius: 16px;
+            }
+
+            .doctor-avatar-wrapper {
+                width: 92px;
+                height: 92px;
+                margin-bottom: 14px;
+            }
+
+            .doctor-avatar-wrapper::after {
+                width: 100px;
+                height: 100px;
+                top: -4px;
+                left: -4px;
+            }
+
+            .doctor-card h3 {
+                font-size: 1.02rem;
+            }
+
+            .doctor-specialty {
+                font-size: 0.75rem;
+                margin-bottom: 12px;
+            }
+
+            /* FAQ, Contact & Footer Mobile */
+            .faq-container {
+                padding: 0;
+                gap: 10px;
+            }
+
+            .faq-question {
+                padding: 16px 18px;
+                font-size: 0.94rem;
+                gap: 10px;
+            }
+
+            .faq-answer {
+                padding: 0 18px;
+                font-size: 0.88rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding-bottom: 16px;
+            }
+
             .contact-layout {
                 grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .contact-info-card,
+            .contact-form-card {
+                padding: 22px 18px;
+                border-radius: 18px;
+                gap: 20px;
+            }
+
+            .contact-form-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
             }
 
             .form-row {
                 grid-template-columns: 1fr;
             }
 
+            footer {
+                padding: 3rem 4% 1.5rem 4%;
+                margin-top: 2.5rem;
+            }
+
             .footer-grid {
                 grid-template-columns: 1fr;
+                gap: 28px;
+                margin-bottom: 2rem;
+            }
+
+            .footer-bottom {
+                padding-top: 1.25rem;
+                font-size: 0.8rem;
+                justify-content: center;
+                text-align: center;
+            }
+
+            .chatbot-toggle-btn {
+                width: 52px;
+                height: 52px;
             }
         }
 
         @media (max-width: 576px) {
-            .hero h1 {
-                font-size: 2rem;
+            .qs-grid {
+                grid-template-columns: 1fr;
             }
 
-            .hero p {
-                font-size: 0.9rem;
-            }
-
-            .hero-floating-card {
-                flex: 1 1 100%;
+            #instagram-slider {
+                grid-template-columns: 1fr !important;
+                gap: 16px !important;
             }
         }
 
@@ -1818,6 +2217,33 @@
 
             .logo-subtitle {
                 font-size: 0.6rem;
+            }
+
+            .hero h1 {
+                font-size: 1.55rem;
+            }
+
+            .hero p {
+                font-size: 0.88rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary-hero,
+            .btn-outline-hero {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-floating-card-wrapper {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .section-title {
+                font-size: 1.45rem;
             }
         }
 
@@ -2698,6 +3124,19 @@
         </a>
 
         <div class="nav-links" id="nav-links">
+            <div class="mobile-nav-header">
+                <div class="mobile-nav-brand">
+                    <span class="mobile-nav-brand-title">RSU PEKERJA</span>
+                    <span class="mobile-nav-brand-sub">KBN - RSUP</span>
+                </div>
+                <button type="button" class="mobile-nav-close" id="mobile-nav-close" aria-label="Tutup Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
             <a href="#home">Home</a>
             <a href="#layanan">Layanan</a>
             <a href="#promo">Promo</a>
@@ -2713,15 +3152,16 @@
             <a href="https://wa.me/6285777789022" target="_blank" class="btn-cta-nav">Pendaftaran WA</a>
         </div>
 
-        <div class="mobile-toggle" id="mobile-toggle">
+        <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Buka Menu">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" style="width: 28px; height: 28px; color: var(--primary);">
+                stroke-linejoin="round" style="width: 24px; height: 24px; color: var(--primary);">
                 <line x1="4" y1="12" x2="20" y2="12"></line>
                 <line x1="4" y1="6" x2="20" y2="6"></line>
                 <line x1="4" y1="18" x2="20" y2="18"></line>
             </svg>
-        </div>
+        </button>
     </nav>
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
 
     <!-- Hero Section -->
     <header class="hero" id="home">
@@ -3554,20 +3994,50 @@
                 });
             });
 
-            // Mobile Menu Toggle
+            // Mobile Menu Toggle (Sidebar Drawer)
             const mobileToggle = document.getElementById('mobile-toggle');
             const navLinks = document.getElementById('nav-links');
+            const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+            const mobileNavClose = document.getElementById('mobile-nav-close');
+
+            function openMobileMenu() {
+                navLinks.classList.add('active');
+                if (mobileNavOverlay) mobileNavOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMobileMenu() {
+                navLinks.classList.remove('active');
+                if (mobileNavOverlay) mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
 
             mobileToggle.addEventListener('click', function () {
-                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            });
+
+            if (mobileNavClose) {
+                mobileNavClose.addEventListener('click', closeMobileMenu);
+            }
+
+            if (mobileNavOverlay) {
+                mobileNavOverlay.addEventListener('click', closeMobileMenu);
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                    closeMobileMenu();
+                }
             });
 
             // Close mobile menu when a link is clicked
             const navItems = navLinks.querySelectorAll('a');
             navItems.forEach(item => {
-                item.addEventListener('click', function () {
-                    navLinks.classList.remove('active');
-                });
+                item.addEventListener('click', closeMobileMenu);
             });
 
             // Dynamic Doctor Filtering and Specialization Population
