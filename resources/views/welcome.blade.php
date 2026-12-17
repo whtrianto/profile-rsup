@@ -2113,10 +2113,12 @@
             }
 
             .doctor-avatar-wrapper::after {
-                width: 100px;
-                height: 100px;
-                top: -4px;
-                left: -4px;
+                width: auto;
+                height: auto;
+                top: -5px;
+                right: -5px;
+                bottom: -5px;
+                left: -5px;
             }
 
             .doctor-card h3 {
